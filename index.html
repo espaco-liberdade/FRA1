@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 1: Saudações e Apresentações - Francês</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fontes Google (Playfair para títulos, Inter para leitura limpa) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --france-blue: #0055A4;
+            --france-red: #EF4135;
+            --france-white: #FFFFFF;
+            --text-dark: #1f2937;
+            --bg-color: #f3f4f6;
+            --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-dark); 
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .title-font { font-family: 'Playfair Display', serif; }
+        .fr-blue-text { color: var(--france-blue); }
+        .fr-red-text { color: var(--france-red); }
+
+        /* Container Principal com margens seguras para Mobile */
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* Botão Menu (Topo e Rodapé) */
+        .menu-btn {
+            display: block;
+            background-color: var(--text-dark);
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+        }
+        .menu-btn:hover {
+            background-color: var(--france-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Cabeçalho da Aula */
+        .lesson-header { 
+            padding: 2rem 1.5rem; 
+            background: linear-gradient(to bottom right, #f0f5ff, #e0ebff);
+            border-left: 8px solid var(--france-blue); 
+            text-align: center; 
+            border-radius: 12px; 
+            margin-bottom: 2.5rem;
+        }
+        .lesson-header h2 { font-size: 1.2rem; color: var(--france-red); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;}
+        .lesson-header h1 { font-size: 2.4rem; color: var(--france-blue); margin: 0.5rem 0; line-height: 1.2; }
+        .lesson-header p { font-size: 1.05rem; color: #4b5563; margin-top: 1rem; }
+
+        /* Títulos de Seção */
+        .section-header { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.8rem; 
+            color: var(--france-blue); 
+            border-bottom: 3px solid var(--france-blue); 
+            padding-bottom: 0.5rem; 
+            margin-top: 2.5rem; 
+            margin-bottom: 1.5rem; 
+            display: flex; 
+            align-items: center; 
+        }
+        .section-header span { font-size: 2rem; margin-right: 0.8rem; }
+
+        /* Caixas de Texto (Gramática/Dicas) */
+        .grammar-box { 
+            background-color: #f9fafb; 
+            border: 1px solid #e5e7eb; 
+            border-radius: 12px; 
+            padding: 1.5rem; 
+            margin-bottom: 1.5rem; 
+        }
+        .grammar-box h4 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.4rem; 
+            color: var(--france-blue); 
+            margin-top: 0; 
+            margin-bottom: 1rem; 
+        }
+        
+        /* Dica de Pronúncia */
+        .pronunciation-tip { 
+            background-color: #fffbe6; 
+            border: 1px solid #fde68a; 
+            border-left: 5px solid #f59e0b; 
+            padding: 1.5rem; 
+            margin-top: 1.5rem; 
+            margin-bottom: 1.5rem;
+            border-radius: 12px; 
+        }
+        .pronunciation-tip h4 { color: #b45309; font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.8rem; margin-top: 0;}
+        .ipa-sound { font-weight: bold; color: #b45309; }
+
+        /* Tabelas Clássicas Otimizadas (Para Gramática) */
+        .table-wrapper { overflow-x: auto; margin-top: 1rem; margin-bottom: 1rem; border-radius: 8px; border: 1px solid #d1d5db; }
+        .grammar-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 400px; }
+        .grammar-table th, .grammar-table td { border: 1px solid #d1d5db; padding: 12px; text-align: left; vertical-align: top; }
+        .grammar-table th { background-color: #dbeafe; color: #1e3a8a; font-weight: 600; }
+        .grammar-table tr:nth-child(even) { background-color: #f3f4f6; }
+
+        /* ========================================================
+           GRID RESPONSIVO DE CARDS (Para Frases e Vocabulário)
+           ======================================================== */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* 1 coluna no mobile */
+            gap: 15px;
+            margin-top: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        @media (min-width: 600px) {
+            .vocab-grid { grid-template-columns: 1fr 1fr; } /* 2 colunas no desktop/tablet */
+        }
+
+        .vocab-item {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border-left: 4px solid var(--france-blue);
+        }
+
+        /* Topo do Card: Exemplo em Francês + Botão de Áudio */
+        .vocab-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .vocab-fr {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            padding-right: 10px;
+        }
+        .vocab-ipa-word {
+            display: block;
+            font-family: Consolas, monospace;
+            font-size: 0.9rem;
+            color: var(--france-red);
+            margin-top: 4px;
+        }
+        
+        /* Botão de Áudio */
+        .audio-btn {
+            background-color: #f0f5ff;
+            border: 1px solid #dbeafe;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            color: var(--france-blue);
+        }
+        .audio-btn:hover, .audio-btn:active {
+            background-color: var(--france-blue);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Detalhes do Card */
+        .vocab-details {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .vocab-pt {
+            font-size: 0.95rem;
+            color: #374151;
+            font-weight: 600;
+        }
+        .vocab-tip {
+            font-size: 0.85rem;
+            color: #6b7280;
+            font-style: italic;
+            background: #f9fafb;
+            padding: 6px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+
+        /* Texto e Quiz */
+        .text-container { background-color: #fff; border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 12px; line-height: 1.6; margin-bottom: 1.5rem;}
+        .quiz-container { background-color: #f0f5ff; border: 1px solid #93c5fd; padding: 1.5rem; margin-top: 1.5rem; border-radius: 12px; }
+        .quiz-container ol { list-style-type: decimal; padding-left: 1.5rem; }
+        .quiz-container li { margin-bottom: 1rem; font-weight: 600;}
+        .quiz-container ul { list-style-type: upper-alpha; padding-left: 1.5rem; margin-top: 0.5rem; font-weight: 400;}
+        
+        /* Secção 6: Exercícios */
+        .exercises-container { background-color: #fafafa; border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 12px; }
+        .exercises-container ol { list-style-type: decimal; padding-left: 1.5rem; }
+        .exercises-container li { margin-bottom: 0.8rem; }
+        .fill-in-blank { display: inline-block; width: 100px; border-bottom: 1px solid #999; margin: 0 5px; text-align: center; }
+
+        /* Acordeão (Gabarito) */
+        details { cursor: pointer; margin-top: 1.5rem; background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; }
+        summary { font-weight: 600; color: var(--france-blue); padding-left: 5px; outline: none; }
+        .answer { background-color: #e0f2fe; padding: 1rem; border-radius: 5px; margin-top: 1rem; font-size: 0.95rem; color: #1e3a8a;}
+
+        /* Rodapé */
+        .page-footer { margin-top: 3rem; padding-top: 1rem; text-align: center; }
+        .footer-line { display: flex; height: 4px; width: 100%; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        
+        <!-- Botão Voltar ao Menu (TOPO) -->
+        <a href="https://espaco-liberdade.github.io/FRA/" class="menu-btn">
+            ⬅ VOLTAR AO MENU PRINCIPAL
+        </a>
+
+        <!-- Secção 1: Apresentação da Aula -->
+        <header class="lesson-header">
+            <h2>Aula 1</h2>
+            <h1 class="title-font">Saudações e Apresentações</h1>
+            <p><strong>Tema Central:</strong> Cumprimentos formais e informais, apresentar-se e a outros. <br>
+            <strong>Foco Gramatical:</strong> Verbos <em>être</em> e <em>s'appeler</em> no presente, pronomes sujeito, a diferença <em>tu/vous</em>.</p>
+        </header>
+
+        <!-- Secção 2: Aula Gramatical -->
+        <section>
+            <h3 class="section-header"><span>📖</span>Aula Gramatical</h3>
+            
+            <div class="grammar-box">
+                <h4>Subtópico 1: Os Pronomes Sujeito</h4>
+                <p>Tal como em português, os pronomes sujeito indicam quem realiza a ação do verbo. São a base para a conjugação verbal.</p> 
+                <div class="table-wrapper">
+                    <table class="grammar-table">
+                        <thead><tr><th>Pronome Francês</th><th>Equivalente em Português</th><th>Exemplo</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Je</strong></td><td>Eu</td><td><strong>Je</strong> parle. (Eu falo.)</td></tr>
+                            <tr><td><strong>Tu</strong></td><td>Tu (informal)</td><td><strong>Tu</strong> manges. (Tu comes.)</td></tr>
+                            <tr><td><strong>Il / Elle</strong></td><td>Ele / Ela</td><td><strong>Il</strong> écoute. (Ele ouve.)</td></tr>
+                            <tr><td><strong>On</strong></td><td>A gente (muito comum na linguagem falada, conjuga-se como il/elle)</td><td><strong>On</strong> va au cinéma. (A gente vai ao cinema.)</td></tr>
+                            <tr><td><strong>Nous</strong></td><td>Nós</td><td><strong>Nous</strong> travaillons. (Nós trabalhamos.)</td></tr>
+                            <tr><td><strong>Vous</strong></td><td>Vós / O(s) Senhor(es) / A(s) Senhora(s) (formal ou plural)</td><td><strong>Vous</strong> parlez. (Vós falais / O Sr. fala.)</td></tr>
+                            <tr><td><strong>Ils / Elles</strong></td><td>Eles / Elas</td><td><strong>Ils</strong> sont ici. (Eles estão aqui.)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grammar-box">
+                <h4>Subtópico 2: Os Verbos "Être" e "S'appeler"</h4>
+                <p>Estes dois verbos são essenciais para as apresentações. <strong>Être</strong> (ser/estar) é irregular, enquanto <strong>s'appeler</strong> (chamar-se) é um verbo pronominal do primeiro grupo (-er).</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="table-wrapper m-0">
+                        <table class="grammar-table">
+                            <thead><tr><th colspan="2" class="text-center">Verbo ÊTRE (Presente)</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Je suis</strong></td><td>Eu sou/estou</td></tr>
+                                <tr><td><strong>Tu es</strong></td><td>Tu és/estás</td></tr>
+                                <tr><td><strong>Il/Elle/On est</strong></td><td>Ele/Ela/A gente é/está</td></tr>
+                                <tr><td><strong>Nous sommes</strong></td><td>Nós somos/estamos</td></tr>
+                                <tr><td><strong>Vous êtes</strong></td><td>Vós sois/estais, O Sr./A Sra. é/está</td></tr>
+                                <tr><td><strong>Ils/Elles sont</strong></td><td>Eles/Elas são/estão</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrapper m-0">
+                        <table class="grammar-table">
+                            <thead><tr><th colspan="2" class="text-center">Verbo S'APPELER (Presente)</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Je m'appelle</strong></td><td>Eu chamo-me</td></tr>
+                                <tr><td><strong>Tu t'appelles</strong></td><td>Tu chamas-te</td></tr>
+                                <tr><td><strong>Il/Elle/On s'appelle</strong></td><td>Ele/Ela/A gente chama-se</td></tr>
+                                <tr><td><strong>Nous nous appelons</strong></td><td>Nós chamamo-nos</td></tr>
+                                <tr><td><strong>Vous vous appelez</strong></td><td>Vós chamais-vos, O Sr./A Sra. chama-se</td></tr>
+                                <tr><td><strong>Ils/Elles s'appellent</strong></td><td>Eles/Elas chamam-se</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pronunciation-tip">
+                <h4>💡 Dica de Pronúncia: Os Sons Nasais</h4>
+                <p>O francês tem sons nasais que não existem em português. Para os produzir, o ar deve passar pelo nariz e pela boca. Vamos praticar o som <span class="ipa-sound">/ɔ̃/</span>, como em "B<strong>on</strong>jour".</p>
+                <p class="mt-2">Pense no som de "om" em "b<strong>om</strong>ba", mas sem fechar os lábios no final. A boca fica ligeiramente arredondada. Pratique com: <strong>on</strong> (a gente), s<strong>on</strong> (o seu), b<strong>on</strong> (bom).</p>
+            </div>
+
+            <div class="grammar-box">
+                <h4>Subtópico 3: A Diferença Crucial: "Tu" vs. "Vous"</h4>
+                <p>A escolha entre <strong>tu</strong> e <strong>vous</strong> é fundamental e reflete o nível de formalidade e respeito na cultura francesa.</p>
+                <ul class="list-disc pl-5 mt-3 space-y-2 text-gray-700">
+                    <li><strong>Tu (Informal):</strong> Usado com amigos, família, crianças, ou colegas com quem tem intimidade. Ex: <em>"Salut, tu vas bien ?"</em> (Olá, estás bem?)</li>
+                    <li><strong>Vous (Formal):</strong> Usado com pessoas que não conhece, pessoas mais velhas, em ambientes profissionais, ou para mostrar respeito. Ex: <em>"Bonjour, comment allez-vous ?"</em> (Bom dia, como está?)</li>
+                    <li><strong>Vous (Plural):</strong> Usado para se dirigir a mais do que uma pessoa, seja formal ou informalmente. Ex: <em>"Vous êtes prêts ?"</em> (Vocês estão prontos?)</li>
+                </ul>
+                <p class="mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 rounded text-sm"><strong>Regra de Ouro:</strong> Na dúvida, use sempre <strong>vous</strong>. É mais seguro e educado. É sempre a outra pessoa que o convidará a usar o "tu" com a frase <em>"On peut se tutoyer"</em>.</p>
+            </div>
+        </section>
+
+        <!-- Secção 3: Frases do Tema (Convertidas em Mobile Cards) -->
+        <section>
+            <h3 class="section-header"><span>🗣️</span>50 Frases do Tema</h3>
+            <p class="mb-4 text-gray-600">Ouça atentamente a pronúncia de cada frase e tente repetir em voz alta. Clique no botão de áudio 🔊 para escutar a voz nativa.</p>
+
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-4">Cumprimentos Básicos</h4>
+            <div class="vocab-grid">
+                <!-- 1 a 10 -->
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Bonjour ! <span class="vocab-ipa-word">/bɔ̃.ʒuʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Bonjour !')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Bom dia! / Olá!</div>
+                        <div class="vocab-tip">Pronúncia: bon-jur</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Bonsoir. <span class="vocab-ipa-word">/bɔ̃.swaʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Bonsoir.')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Boa noite.</div>
+                        <div class="vocab-tip">Pronúncia: bon-suár</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Salut ! <span class="vocab-ipa-word">/sa.ly/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Salut !')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Olá! (Informal)</div>
+                        <div class="vocab-tip">Pronúncia: sá-lu</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Comment allez-vous ? <span class="vocab-ipa-word">/kɔ.mɑ̃.t‿a.le.vu/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Comment allez-vous ?')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Como está? (Formal)</div>
+                        <div class="vocab-tip">Pronúncia: co-man-tá-le-vu</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Comment vas-tu ? <span class="vocab-ipa-word">/kɔ.mɑ̃ va.ty/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Comment vas-tu ?')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Como estás? (Informal)</div>
+                        <div class="vocab-tip">Pronúncia: co-man vá-tu</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Ça va ? <span class="vocab-ipa-word">/sa va/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Ça va ?')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tudo bem? (Muito comum)</div>
+                        <div class="vocab-tip">Pronúncia: sá vá</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je vais bien, merci. <span class="vocab-ipa-word">/ʒə vɛ bjɛ̃ mɛʁ.si/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Je vais bien, merci.')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Estou bem, obrigado(a).</div>
+                        <div class="vocab-tip">Pronúncia: je vé bi-an, mér-ci</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Et vous ? <span class="vocab-ipa-word">/e vu/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Et vous ?')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">E o senhor/a senhora?</div>
+                        <div class="vocab-tip">Pronúncia: e vu</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Et toi ? <span class="vocab-ipa-word">/e twa/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Et toi ?')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">E tu?</div>
+                        <div class="vocab-tip">Pronúncia: e tuá</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Pas mal, merci. <span class="vocab-ipa-word">/pɑ mal mɛʁ.si/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Pas mal, merci.')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Nada mal, obrigado(a).</div>
+                        <div class="vocab-tip">Pronúncia: pá mál, mér-ci</div>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-4">Apresentações</h4>
+            <div class="vocab-grid">
+                <!-- 11 a 25 -->
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je m'appelle... <span class="vocab-ipa-word">/ʒə ma.pɛl/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Je m\'appelle')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eu chamo-me...</div>
+                        <div class="vocab-tip">Pronúncia: je ma-pél</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Comment vous appelez-vous ? <span class="vocab-ipa-word">/kɔ.mɑ̃ vu.z‿a.ple.vu/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Comment vous appelez-vous ?')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Como se chama? (Formal)</div>
+                        <div class="vocab-tip">Pronúncia: co-man vu-zá-ple-vu</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Tu t'appelles comment ? <span class="vocab-ipa-word">/ty ta.pɛl kɔ.mɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Tu t\'appelles comment ?')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Como te chamas? (Informal)</div>
+                        <div class="vocab-tip">Pronúncia: tu ta-pél co-man</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je suis portugais(e). <span class="vocab-ipa-word">/ʒə sɥi pɔʁ.ty.ɡɛ(z)/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Je suis portugaise')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eu sou português(a).</div>
+                        <div class="vocab-tip">Pronúncia: je suí por-tu-gué(ze)</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Enchanté(e). <span class="vocab-ipa-word">/ɑ̃.ʃɑ̃.te/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Enchanté')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Prazer. / Encantado(a).</div>
+                        <div class="vocab-tip">Pronúncia: an-xan-tê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je vous présente... <span class="vocab-ipa-word">/ʒə vu pʁe.zɑ̃t/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Je vous présente')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Apresento-lhe... (Formal)</div>
+                        <div class="vocab-tip">Pronúncia: je vu pre-zánt</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je te présente... <span class="vocab-ipa-word">/ʒə tə pʁe.zɑ̃t/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Je te présente')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Apresento-te... (Informal)</div>
+                        <div class="vocab-tip">Pronúncia: je te pre-zánt</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Voici mon ami, Paul. <span class="vocab-ipa-word">/vwa.si mɔ̃.n‿a.mi pɔl/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Voici mon ami, Paul')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Este é o meu amigo, Paul.</div>
+                        <div class="vocab-tip">Pronúncia: vuá-ci mon-na-mi pol</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Ravi de faire votre connaissance. <span class="vocab-ipa-word">/ʁa.vi də fɛʁ vɔ.tʁə kɔ.nɛ.sɑ̃s/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Ravi de faire votre connaissance')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Muito prazer em conhecê-lo(a).</div>
+                        <div class="vocab-tip">Pronúncia: rá-vi de fér vó-tre co-né-sânsse</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">D'où êtes-vous ? <span class="vocab-ipa-word">/du ɛt vu/</span></div>
+                        <button class="audio-btn" onclick="playAudio('D\'où êtes-vous ?')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">De onde é? (Formal)</div>
+                        <div class="vocab-tip">Pronúncia: dú ét vu</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Tu es d'où ? <span class="vocab-ipa-word">/ty ɛ du/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Tu es d\'où ?')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">De onde és? (Informal)</div>
+                        <div class="vocab-tip">Pronúncia: tu é dú</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je suis de Lisbonne. <span class="vocab-ipa-word">/ʒə sɥi də liz.bɔn/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Je suis de Lisbonne')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eu sou de Lisboa.</div>
+                        <div class="vocab-tip">Pronúncia: je suí de liz-bón</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Vous êtes ici pour le travail ? <span class="vocab-ipa-word">/vuz‿ɛt i.si puʁ lə tʁa.vaj/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Vous êtes ici pour le travail ?')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Está aqui em trabalho?</div>
+                        <div class="vocab-tip">Pronúncia: vuzét i-ci pur le trá-vái</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Il est étudiant. <span class="vocab-ipa-word">/il ɛ e.ty.djɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Il est étudiant')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ele é estudante.</div>
+                        <div class="vocab-tip">Pronúncia: il é e-tu-di-an</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Elle est médecin. <span class="vocab-ipa-word">/ɛl ɛ med.sɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Elle est médecin')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ela é médica.</div>
+                        <div class="vocab-tip">Pronúncia: él é méd-san</div>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-4">Despedidas e Outras Expressões</h4>
+            <div class="vocab-grid">
+                <!-- 26 a 50 -->
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Au revoir. <span class="vocab-ipa-word">/o ʁə.vwaʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Au revoir')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Adeus.</div>
+                        <div class="vocab-tip">Pronúncia: ô re-vuár</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">À bientôt. <span class="vocab-ipa-word">/a bjɛ̃.to/</span></div>
+                        <button class="audio-btn" onclick="playAudio('À bientôt')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Até breve.</div>
+                        <div class="vocab-tip">Pronúncia: á bi-an-tô</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">À plus tard. <span class="vocab-ipa-word">/a ply taʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('À plus tard')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Até mais tarde.</div>
+                        <div class="vocab-tip">Pronúncia: á plu tár</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Bonne journée. <span class="vocab-ipa-word">/bɔn ʒuʁ.ne/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Bonne journée')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tenha um bom dia.</div>
+                        <div class="vocab-tip">Pronúncia: bón jur-nê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Bonne soirée. <span class="vocab-ipa-word">/bɔn swa.ʁe/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Bonne soirée')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tenha uma boa noite.</div>
+                        <div class="vocab-tip">Pronúncia: bón suá-rê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Excusez-moi. <span class="vocab-ipa-word">/ɛk.sky.ze mwa/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Excusez-moi')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Desculpe. (Formal)</div>
+                        <div class="vocab-tip">Pronúncia: éks-cu-zê muá</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Pardon. <span class="vocab-ipa-word">/paʁ.dɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Pardon')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Perdão. / Com licença.</div>
+                        <div class="vocab-tip">Pronúncia: par-don</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">S'il vous plaît. <span class="vocab-ipa-word">/sil vu plɛ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('S\'il vous plaît')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Por favor. (Formal)</div>
+                        <div class="vocab-tip">Pronúncia: sil vu plé</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">S'il te plaît. <span class="vocab-ipa-word">/sil tə plɛ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('S\'il te plaît')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Por favor. (Informal)</div>
+                        <div class="vocab-tip">Pronúncia: sil te plé</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">De rien. <span class="vocab-ipa-word">/də ʁjɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio('De rien')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">De nada.</div>
+                        <div class="vocab-tip">Pronúncia: de ri-an</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je vous en prie. <span class="vocab-ipa-word">/ʒə vuz‿ɑ̃ pʁi/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Je vous en prie')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">De nada. (Formal)</div>
+                        <div class="vocab-tip">Pronúncia: je vuz-an prí</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Comment dit-on... en français ? <span class="vocab-ipa-word">/kɔ.mɑ̃ di.tɔ̃ ɑ̃ fʁɑ̃.sɛ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Comment dit-on ... en français ?')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Como se diz... em francês?</div>
+                        <div class="vocab-tip">Pronúncia: co-man di-ton an fran-sé</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je ne comprends pas. <span class="vocab-ipa-word">/ʒə nə kɔ̃.pʁɑ̃ pa/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Je ne comprends pas')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eu não compreendo.</div>
+                        <div class="vocab-tip">Pronúncia: je ne com-pran pá</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Parlez-vous portugais ? <span class="vocab-ipa-word">/paʁ.le vu pɔʁ.ty.ɡɛ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Parlez-vous portugais ?')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Fala português?</div>
+                        <div class="vocab-tip">Pronúncia: par-lê vu por-tu-gué</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je parle un peu français. <span class="vocab-ipa-word">/ʒə paʁl ɛ̃ pø fʁɑ̃.sɛ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Je parle un peu français')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eu falo um pouco de francês.</div>
+                        <div class="vocab-tip">Pronúncia: je párl an pe fran-sé</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Quel est votre nom ? <span class="vocab-ipa-word">/kɛl ɛ vɔ.tʁə nɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Quel est votre nom ?')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Qual é o seu nome?</div>
+                        <div class="vocab-tip">Pronúncia: quél é vó-tre non</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je suis désolé(e). <span class="vocab-ipa-word">/ʒə sɥi de.zɔ.le/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Je suis désolée')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Lamento. / Desculpe.</div>
+                        <div class="vocab-tip">Pronúncia: je suí de-zo-lê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">C'est très gentil. <span class="vocab-ipa-word">/sɛ tʁɛ ʒɑ̃.ti/</span></div>
+                        <button class="audio-btn" onclick="playAudio('C\'est très gentil')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">É muito gentil.</div>
+                        <div class="vocab-tip">Pronúncia: sé tré jan-tí</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Bienvenue ! <span class="vocab-ipa-word">/bjɛ̃.və.ny/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Bienvenue')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Bem-vindo(a)!</div>
+                        <div class="vocab-tip">Pronúncia: bi-an-ve-nu</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">À demain ! <span class="vocab-ipa-word">/a də.mɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio('À demain !')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Até amanhã!</div>
+                        <div class="vocab-tip">Pronúncia: á de-man</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Oui, bien sûr. <span class="vocab-ipa-word">/wi bjɛ̃ syʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Oui, bien sûr')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Sim, claro.</div>
+                        <div class="vocab-tip">Pronúncia: uí bi-an sur</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Non, merci. <span class="vocab-ipa-word">/nɔ̃ mɛʁ.si/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Non, merci')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Não, obrigado(a).</div>
+                        <div class="vocab-tip">Pronúncia: non mér-ci</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Ça va très bien. <span class="vocab-ipa-word">/sa va tʁɛ bjɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Ça va très bien')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Está tudo muito bem.</div>
+                        <div class="vocab-tip">Pronúncia: sá vá tré bi-an</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Comme ci, comme ça. <span class="vocab-ipa-word">/kɔm si kɔm sa/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Comme ci, comme ça')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Assim-assim. / Mais ou menos.</div>
+                        <div class="vocab-tip">Pronúncia: cóm si cóm sá</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Nous sommes collègues. <span class="vocab-ipa-word">/nu sɔm kɔ.lɛɡ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Nous sommes collègues')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Nós somos colegas.</div>
+                        <div class="vocab-tip">Pronúncia: nu sóm co-lég</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção 4: Texto e Quiz -->
+        <section>
+            <h3 class="section-header"><span>✍️</span>Texto e Quiz</h3>
+            <div class="text-container">
+                <h4 class="title-font text-xl text-blue-800 mb-4 border-b border-gray-200 pb-2">Une Rencontre au Café (Um Encontro no Café)</h4>
+                <p class="text-gray-700">
+                    <strong>Sophie:</strong> Bonjour, Monsieur. Vous êtes Monsieur Dubois? <br>
+                    <strong>Pierre:</strong> Oui, bonjour Madame. Je suis Pierre Dubois. Et vous, comment vous appelez-vous? <br>
+                    <strong>Sophie:</strong> Je m'appelle Sophie Moreau. Enchantée. <br>
+                    <strong>Pierre:</strong> Enchanté également. Vous allez bien? <br>
+                    <strong>Sophie:</strong> Je vais très bien, merci. Et vous? <br>
+                    <strong>Pierre:</strong> Ça va bien. Vous êtes française, Madame Moreau? <br>
+                    <strong>Sophie:</strong> Non, je ne suis pas française. Je suis belge. Je suis de Bruxelles. <br>
+                    <strong>Pierre:</strong> Ah, Bruxelles ! C'est une très belle ville. Moi, je suis de Paris. <br>
+                    <strong>Sophie:</strong> Paris est magnifique. Nous sommes collègues, n'est-ce pas? <br>
+                    <strong>Pierre:</strong> Oui, exactement. Nous sommes dans la même équipe. Bienvenue ! <br>
+                    <strong>Sophie:</strong> Merci beaucoup. C'est très gentil. <br>
+                    <strong>Pierre:</strong> Au revoir, Sophie. <br>
+                    <strong>Sophie:</strong> Au revoir, Pierre. À bientôt ! <br>
+                </p>
+            </div>
+            
+            <div class="quiz-container">
+                <h4 class="title-font text-xl text-blue-800 mb-4 border-b border-blue-200 pb-2">Quiz de Compreensão</h4>
+                <ol>
+                    <li>Qual é a nacionalidade de Sophie Moreau?
+                        <ul><li>A) Francesa</li><li>B) Belga</li><li>C) Portuguesa</li></ul>
+                    </li>
+                    <li class="mt-4">Como é que Sophie se dirige a Pierre no início?
+                        <ul><li>A) De forma informal, usando "tu".</li><li>B) De forma formal, usando "vous".</li><li>C) Pelo primeiro nome.</li></ul>
+                    </li>
+                    <li class="mt-4">Pierre e Sophie são...?
+                        <ul><li>A) Amigos de longa data</li><li>B) Familiares</li><li>C) Colegas de trabalho</li></ul>
+                    </li>
+                </ol>
+                <details>
+                    <summary>Ver Gabarito do Quiz</summary>
+                    <div class="answer">1-B, 2-B, 3-C</div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Secção 5: Vocabulário da Aula (Convertido para Cards Mobile) -->
+        <section>
+            <h3 class="section-header"><span>📚</span>Vocabulário da Aula</h3>
+            
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Monsieur <span class="vocab-ipa-word">/mə.sjø/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Monsieur')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Senhor</div>
+                        <div class="vocab-tip">Pronúncia: me-ssiê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Madame <span class="vocab-ipa-word">/ma.dam/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Madame')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Senhora</div>
+                        <div class="vocab-tip">Pronúncia: ma-dâm</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Merci <span class="vocab-ipa-word">/mɛʁ.si/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Merci')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Obrigado(a)</div>
+                        <div class="vocab-tip">Pronúncia: mér-ci</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">S'il vous plaît <span class="vocab-ipa-word">/sil vu plɛ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('S\'il vous plaît')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Por favor (formal)</div>
+                        <div class="vocab-tip">Pronúncia: sil vu plé</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Collègue <span class="vocab-ipa-word">/kɔ.lɛɡ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Collègue')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Colega</div>
+                        <div class="vocab-tip">Pronúncia: co-lég</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Ami(e) <span class="vocab-ipa-word">/a.mi/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Ami')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Amigo(a)</div>
+                        <div class="vocab-tip">Pronúncia: a-mi</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Ville <span class="vocab-ipa-word">/vil/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Ville')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Cidade</div>
+                        <div class="vocab-tip">Pronúncia: vil</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Équipe <span class="vocab-ipa-word">/e.kip/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Équipe')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Equipa</div>
+                        <div class="vocab-tip">Pronúncia: e-quip</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Nom <span class="vocab-ipa-word">/nɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Nom')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Apelido/Nome</div>
+                        <div class="vocab-tip">Pronúncia: non</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Prénom <span class="vocab-ipa-word">/pʁe.nɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Prénom')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Nome próprio</div>
+                        <div class="vocab-tip">Pronúncia: pre-non</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Oui <span class="vocab-ipa-word">/wi/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Oui')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Sim</div>
+                        <div class="vocab-tip">Pronúncia: uí</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Non <span class="vocab-ipa-word">/nɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Non')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Não</div>
+                        <div class="vocab-tip">Pronúncia: non</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Très <span class="vocab-ipa-word">/tʁɛ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Très')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Muito</div>
+                        <div class="vocab-tip">Pronúncia: tré</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Aussi <span class="vocab-ipa-word">/o.si/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Aussi')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Também</div>
+                        <div class="vocab-tip">Pronúncia: ô-ci</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Bien <span class="vocab-ipa-word">/bjɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Bien')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Bem</div>
+                        <div class="vocab-tip">Pronúncia: bi-an</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Mal <span class="vocab-ipa-word">/mal/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Mal')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Mal</div>
+                        <div class="vocab-tip">Pronúncia: mál</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Journée <span class="vocab-ipa-word">/ʒuʁ.ne/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Journée')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Dia (duração)</div>
+                        <div class="vocab-tip">Pronúncia: jur-nê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Soirée <span class="vocab-ipa-word">/swa.ʁe/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Soirée')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Noite (duração)</div>
+                        <div class="vocab-tip">Pronúncia: suá-rê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Enchanté(e) <span class="vocab-ipa-word">/ɑ̃.ʃɑ̃.te/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Enchantée')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Encantado(a)</div>
+                        <div class="vocab-tip">Pronúncia: an-xan-tê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Gentil(le) <span class="vocab-ipa-word">/ʒɑ̃.ti(j)/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Gentille')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Gentil / Amável</div>
+                        <div class="vocab-tip">Pronúncia: jan-tí(ie)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção 6: Exercícios Práticos -->
+        <section>
+            <h3 class="section-header"><span>✏️</span>Exercícios Práticos</h3>
+            <div class="exercises-container">
+                <ol>
+                    <li>Complete com a forma correta do verbo <strong>être</strong>: "Nous <span class="fill-in-blank"></span> de Porto."</li>
+                    <li>Complete com a forma correta do verbo <strong>s'appeler</strong>: "Comment tu <span class="fill-in-blank"></span> ?"</li>
+                    <li>Passe para a forma negativa: "Je suis fatigué."</li>
+                    <li>Traduza para francês: "Ela não é estudante."</li>
+                    <li>Escolha a opção correta (tu/vous): Para falar com o seu professor, usa <span class="fill-in-blank"></span>.</li>
+                    <li>Complete com <strong>être</strong>: "Ils <span class="fill-in-blank"></span> en vacances."</li>
+                    <li>Responda à pergunta de forma afirmativa: "Tu es Paul ?"</li>
+                    <li>Complete com <strong>s'appeler</strong>: "Elles <span class="fill-in-blank"></span> Marie et Claire."</li>
+                    <li>Passe para a forma interrogativa (com entoação): "Vous êtes Monsieur Leroy."</li>
+                    <li>Traduza para francês: "Nós chamamo-nos Silva."</li>
+                    <li>Complete com o pronome sujeito correto: "<span class="fill-in-blank"></span> est mon ami." (Ele)</li>
+                    <li>Passe para a forma negativa: "Vous vous appelez Antoine."</li>
+                    <li>Responda à pergunta: "Ça va ?" (Resposta: Assim-assim)</li>
+                    <li>Complete com <strong>être</strong>: "On <span class="fill-in-blank"></span> contents de te voir." (A gente)</li>
+                    <li>Traduza para francês: "A senhora é de Paris?" (formal)</li>
+                </ol>
+                <details>
+                    <summary>Ver Gabarito dos Exercícios</summary>
+                    <div class="answer">
+                        1. sommes | 2. t'appelles | 3. Je ne suis pas fatigué. | 4. Elle n'est pas étudiante. | 5. vous | 6. sont | 7. Oui, je suis Paul. | 8. s'appellent | 9. Vous êtes Monsieur Leroy ? | 10. Nous nous appelons Silva. | 11. Il | 12. Vous ne vous appelez pas Antoine. | 13. Comme ci, comme ça. | 14. est | 15. Vous êtes de Paris ?
+                    </div>
+                </details>
+            </div>
+        </section>
+        
+        <!-- Secção 7: Conclusão -->
+        <section>
+            <h3 class="section-header"><span>🏁</span>Conclusão e Como Continuar a Aprender</h3>
+            <div class="grammar-box">
+                <p><strong>Felicitações!</strong> Concluiu com sucesso a primeira etapa da sua jornada no francês. Agora já consegue iniciar uma conversa, cumprimentar, apresentar-se e a outros. Este é um passo gigante!</p>
+                
+                <h4 class="mt-4 mb-2 text-xl font-bold">Dicas para praticar:</h4>
+                <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                    <li><strong>Prática Diária:</strong> Tente dizer "Bonjour" e "Merci" em vez das equivalentes em português durante o dia.</li>
+                    <li><strong>Interação:</strong> Se conhece alguém que fale francês, tente iniciar uma pequena conversa usando o que aprendeu.</li>
+                    <li><strong>Audição Ativa:</strong> Coloque uma canção francesa (ex: Carla Bruni, Zaz) e tente contar quantas vezes ouve "je suis" ou "ça va".</li>
+                    <li><strong>Crie Mini-Diálogos:</strong> Escreva pequenas conversas como a do texto e leia-as em voz alta, fazendo as duas personagens.</li>
+                </ul>
+                <p class="mt-4 text-center">Na próxima aula, vamos expandir o seu vocabulário para falar sobre a sua idade, nacionalidade e profissão. <strong class="fr-blue-text">À bientôt!</strong></p>
+            </div>
+        </section>
+
+        <!-- Botão Voltar ao Menu (RODAPÉ) -->
+        <a href="https://espaco-liberdade.github.io/FRA/" class="menu-btn mt-8">
+            ⬅ VOLTAR AO MENU PRINCIPAL
+        </a>
+
+        <!-- Rodapé Visual -->
+        <footer class="page-footer">
+            <p class="text-xs text-gray-500">Apostila de Francês Completa - Aula 1</p>
+            <div class="footer-line">
+                <div style="width: 33.33%; background-color: var(--france-blue);"></div>
+                <div style="width: 33.33%; background-color: white;"></div>
+                <div style="width: 33.33%; background-color: var(--france-red);"></div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPT DE ÁUDIO (Web Speech API Otimizada) -->
+    <script>
+        let voices = [];
+        
+        // Função para carregar as vozes do sistema
+        function loadVoices() { 
+            voices = window.speechSynthesis.getVoices(); 
+        }
+        
+        // Gatilho essencial para carregamento assíncrono no Mobile/Android
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        
+        // Tentativa de carregamento imediato
+        loadVoices();
+
+        // Função de disparo do Áudio Nativo
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                // Cancela o áudio atual caso o aluno clique rapidamente em outro
+                window.speechSynthesis.cancel();
+
+                // Converte para minúsculas para otimizar leitura silábica/fonética (Conforme sua lógica)
+                const textToRead = text.toLowerCase();
+                const utterance = new SpeechSynthesisUtterance(textToRead);
+                
+                // Força o idioma para FRANCÊS
+                utterance.lang = 'fr-FR'; 
+                utterance.rate = 0.85; // Velocidade ideal para aprendizagem
+
+                // Recarrega vozes se a array estiver vazia (bug comum no Android)
+                if (voices.length === 0) {
+                    voices = window.speechSynthesis.getVoices();
+                }
+                
+                // LÓGICA DE SELEÇÃO INTELIGENTE DE VOZ (Anti-sotaque Português)
+                // 1. Procura por vozes Premium/Google nativas do sistema em Francês
+                let targetVoice = voices.find(voice => 
+                    voice.lang === 'fr-FR' && (voice.name.includes('Premium') || voice.name.includes('Google') || voice.name.includes('Enhanced') || voice.name.includes('Thomas') || voice.name.includes('Marie'))
+                );
+
+                // 2. Se não achar Premium, pega qualquer voz que não seja um "serviço local" (evita vozes robóticas fracas)
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'fr-FR' && !voice.localService);
+                }
+
+                // 3. Fallback 1: Qualquer voz exata 'fr-FR'
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'fr-FR');
+                }
+
+                // 4. Fallback 2: Qualquer voz que comece com 'fr' (ex: fr-CA - Francês do Canadá)
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang.startsWith('fr'));
+                }
+
+                // Aplica a voz encontrada
+                if (targetVoice) {
+                    utterance.voice = targetVoice;
+                }
+
+                // Toca o áudio
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Desculpe, a tecnologia de áudio não é suportada no seu navegador. Tente utilizar o Google Chrome ou Safari.");
+            }
+        }
+    </script>
+</body>
+</html>
